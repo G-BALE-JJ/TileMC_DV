@@ -1,0 +1,33 @@
+# Synopsys VCS / Verdi / DVE
+simv
+simv.*
+csrc/
+*.daidir/
+ucli.key
+vc_hdrs.h
+DVEfiles/
+verdiLog/
+novas.conf
+novas.rc
+novas_dump.log
+*.fsdb
+*.vpd
+*.vcd
+*.vdb/
+urgReport/
+
+# Vivado / XSIM
+xsim.dir/
+.Xil/
+*.pb
+*.jou
+*.wdb
+*.str
+
+# Logs & temporary files
+*.log
+*.tmp
+*.swp
+__pycache__/
+*.pyc
+.DS_Store

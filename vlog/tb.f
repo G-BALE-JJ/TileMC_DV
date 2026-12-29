@@ -1,0 +1,10 @@
++incdir+../sv
++incdir+../sv/interface
++incdir+../sv/pkg
++incdir+../sv/env
++incdir+../sv/agent/csr
++incdir+../sv/seq
++incdir+../tests
+../sv/interface/csr_if.sv
+../sv/pkg/tilemc_dv_pkg.sv
+../tb/tilemc_tb.sv

@@ -1,0 +1,15 @@
+信号名,位宽,方向(相对DUT),接口角色,什么时候有效,含义,使用方式,复位/默认值,相关文档或寄存器
+clk,1,输入到interface,时钟,每个上升沿,CSR接口和clocking block使用的时钟,由tb提供时钟，当前周期为20ns,由tb产生,accel_top.clk
+rst_n,1,输入到interface并连接DUT,复位,低电平有效,整个加速器的低有效复位信号,由reset_seq拉低并保持至少200ns后拉高,低电平时DUT复位,accel_top.rst_n；DUT_Spec复位章节
+cmd_valid,1,TB到DUT,ICB请求,发送请求时为1,表示当前cmd_addr/cmd_read/cmd_wdata/cmd_wmask有效,保持为1直到cmd_ready同时为1,复位时为0,csr_cmd_valid；DUT_Spec 2.2
+cmd_read,1,TB到DUT,ICB请求,cmd_valid为1时有效,1表示读CSR，0表示写CSR,在cmd_valid等待期间保持不变,复位时为0,csr_cmd_read；DUT_Spec 2.2
+cmd_addr,32,TB到DUT,ICB请求,cmd_valid为1时有效,CSR寄存器地址，合法基址为0x10000000到0x100003FF，必须4字节对齐,在cmd_valid等待期间保持不变,复位时为0,csr_cmd_addr；DUT_Spec 4
+cmd_wdata,32,TB到DUT,ICB写数据,写请求且cmd_valid为1时有效,写入CSR的数据，读请求时无意义,在cmd_valid等待期间保持不变,复位时为0,csr_cmd_wdata；DUT_Spec 4
+cmd_wmask,4,TB到DUT,ICB写掩码,写请求且cmd_valid为1时有效,每一位对应一个字节，bit0对应最低字节；1表示该字节允许写入,普通RW寄存器可使用局部掩码，DISPATCH必须为4'hf,复位时为0,csr_cmd_wmask；DUT_Spec 4.3
+cmd_ready,1,DUT到TB,ICB请求握手,cmd_valid为1时与cmd_valid一起判断握手,1表示DUT本周期接受请求；握手条件为cmd_valid && cmd_ready,复位期间不应发送请求,由DUT产生,csr_cmd_ready；DUT_Spec 2.2
+rsp_valid,1,DUT到TB,ICB响应,响应有效时为1,表示rsp_rdata/rsp_err有效,保持为1直到rsp_ready为1,复位时为0,csr_rsp_valid；DUT_Spec 2.2
+rsp_err,1,DUT到TB,ICB响应, rsp_valid为1时有效,1表示请求非法或DUT/下游访问发生错误，0表示成功,在rsp_valid等待rsp_ready期间保持不变,复位时为0,csr_rsp_err；DUT_Spec 4
+rsp_rdata,32,DUT到TB,ICB响应,读响应且rsp_valid为1时有效,CSR读出的32位数据；写响应时通常忽略,在rsp_valid等待rsp_ready期间保持不变,复位时为0,csr_rsp_rdata；DUT_Spec 4
+rsp_ready,1,TB到DUT,ICB响应握手,TB能够接收响应时为1,1表示TB本周期接受响应；握手条件为rsp_valid && rsp_ready,测试中可拉低它验证DUT反压稳定性,建议默认值为1,csr_rsp_ready；DUT_Spec 2.2
+host_request,32,TB到DUT,主机邮箱输入,随时可读,主机送给加速器的32位请求，CSR读取地址0x10000014时返回该值,由tb或上层主机模型驱动,复位值由tb设为0,accel_top.host_request；CSR 0x05
+cpu_mailbox,32,DUT到TB,主机邮箱输出,随时可观察,软件写CSR 0x10000010后由DUT驱动的32位邮箱值,TB只观察不驱动,复位后为0,accel_top.cpu_mailbox；CSR 0x04

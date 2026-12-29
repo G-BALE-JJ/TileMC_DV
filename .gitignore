@@ -25,6 +25,10 @@ xsim.dir/
 *.str
 
 # Logs & temporary files
+build/
+tc_dump/
+waveform/
+cov/
 *.log
 *.tmp
 *.swp

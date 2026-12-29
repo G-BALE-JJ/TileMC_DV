@@ -1125,7 +1125,7 @@ module sfu_vector #(parameter ROW_BITS=12,LANES=8)(
     wire issue=state==MAXIMUM || state==EXPONENT;
     wire final_col=col=={beats,5'd0}-10'd1;
     wire [9:0] addr_next=final_col ? 0:col+1'b1;
-    for(genvar i=0;i<LANES;i++)begin: lane
+    for(genvar i=0;i<LANES;i++)begin: softmax_lane
         (* ram_style="block" *) reg [511:0] scores[0:23];
         reg [511:0] rd_data;
         wire [4:0] row_addr=issue ? addr_next[9:5]:5'd0;
